@@ -1,11 +1,12 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 from quickscan import main as quickscan_main
 from deepscan import main as deepscan_main
+from owaspzap import owaspscan 
 import threading
 import uuid
 from collections import defaultdict
-
+import os
 app = Flask(__name__)
 CORS(app)
 
@@ -134,6 +135,27 @@ def get_deepscan_results(session_id):
         "complete": any(r.get("complete") is True for r in results)
     })
 
+
+@app.route("/scan", methods=["POST"])
+def scan():
+    data = request.get_json()
+    target = data.get("target")
+
+ 
+    report_path = owaspscan(target)
+
+    # Build absolute path inside reports/ folder
+    report_file = os.path.abspath(os.path.join("reports", "scan-report.html"))
+
+    if os.path.exists(report_file):
+        return send_file(
+            report_file,
+            as_attachment=True,
+            download_name="scan-report.html",
+            mimetype="text/html"
+        )
+    else:
+        return jsonify({"error": f"Report missing at {report_file}"}), 500
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
