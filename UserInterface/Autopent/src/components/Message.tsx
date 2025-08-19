@@ -1,8 +1,8 @@
 import React from 'react';
-import type { Messagee } from '../../src/types';
+import type { Message } from '../../src/types';
 
 interface MessageProps {
-  message: Messagee;
+  message: Message;
 }
 
 const Message: React.FC<MessageProps> = ({ message }) => {

@@ -48,7 +48,7 @@ const PentesterInterface = () => {
           </button>
           <button 
             className="nav-option" 
-            onClick={() => handleNavigation('/ai-assistant')}
+            onClick={() => handleNavigation('/chatbot')}
           >
             AI Assistant
           </button>

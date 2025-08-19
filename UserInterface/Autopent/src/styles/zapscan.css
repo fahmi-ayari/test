@@ -1,0 +1,113 @@
+/* Dark background layout */
+.zap-container {
+  display: flex;
+  height: 100vh;
+  background-color: #121212;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.zap-sidebar {
+  width: 250px;
+  background-color: #1e1e1e;
+  padding: 1rem;
+  border-right: 1px solid #333;
+}
+
+.sidebar-title {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #00adb5;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.history-item span {
+  color: #f1f1f1;
+}
+
+.download-link {
+  color: #00adb5;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.download-link:hover {
+  text-decoration: underline;
+}
+
+.history-empty {
+  color: #777;
+  font-style: italic;
+}
+
+/* Main content */
+.zap-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-form-container {
+  background-color: #1e1e1e;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0px 4px 20px rgba(0,0,0,0.4);
+  text-align: center;
+  width: 400px;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #00adb5;
+}
+
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.target-input {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background-color: #2c2c2c;
+  color: #fff;
+}
+
+.scan-btn {
+  padding: 0.75rem;
+  background-color: #00adb5;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.scan-btn:hover {
+  background-color: #00959d;
+}
+
+.error-msg {
+  margin-top: 1rem;
+  color: #ff4d4d;
+}

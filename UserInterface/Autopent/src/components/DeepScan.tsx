@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../styles/DeepScan.css";
 import { FaComments, FaPlus, FaHistory } from "react-icons/fa";
+import Message from "./Message";
 
 const ChatbotPage: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
